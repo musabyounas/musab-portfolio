@@ -1,0 +1,2 @@
+# Netlify: send every path to the SPA so /admin and refreshes work
+/*    /index.html   200

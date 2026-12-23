@@ -1,0 +1,112 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Design tokens (AERVIS look: deep navy, near-black, electric blue, cyan, purple).
+   Channels are space-separated RGB so Tailwind can add alpha.
+   data-theme = dark | light, data-accent = aervis | nebula | glacier
+------------------------------------------------------------------- */
+:root,
+:root[data-theme='dark'] {
+  --bg: 4 7 18; --panel: 9 15 34; --text: 226 232 245; --muted: 138 150 178; --line: 255 255 255;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: 241 245 252; --panel: 255 255 255; --text: 12 18 38; --muted: 82 94 120; --line: 10 20 50;
+  color-scheme: light;
+}
+
+/* accents: dark mode (a1 → a2 is the main gradient, hot is the spark colour) */
+:root[data-accent='aervis'] { --a1: 59 130 246; --a2: 34 211 238; --hot: 167 139 250; --on: 4 7 18; }
+:root[data-accent='nebula'] { --a1: 167 139 250; --a2: 59 130 246; --hot: 34 211 238; --on: 4 7 18; }
+:root[data-accent='glacier'] { --a1: 34 211 238; --a2: 167 139 250; --hot: 96 165 250; --on: 4 7 18; }
+/* accents: light mode, deepened for contrast on a pale background */
+:root[data-theme='light'][data-accent='aervis'] { --a1: 29 78 216; --a2: 14 116 144; --hot: 109 40 217; --on: 255 255 255; }
+:root[data-theme='light'][data-accent='nebula'] { --a1: 109 40 217; --a2: 29 78 216; --hot: 14 116 144; --on: 255 255 255; }
+:root[data-theme='light'][data-accent='glacier'] { --a1: 14 116 144; --a2: 109 40 217; --hot: 29 78 216; --on: 255 255 255; }
+
+html { scroll-behavior: auto; scroll-padding-top: 5rem; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* subtle engineering-paper grid behind everything */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 75%);
+}
+
+/* soft AERVIS-style aurora glow behind the page */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 12% 0%, rgb(var(--a1) / 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 92% 8%, rgb(var(--hot) / 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 105%, rgb(var(--a2) / 0.10), transparent 70%);
+}
+:root[data-theme='light'] body::after { opacity: 0.55; }
+
+::selection { background: rgb(var(--a1) / 0.3); }
+@layer base {
+  /* in the base layer so utilities like outline-none can override it on custom-styled inputs */
+  :focus-visible { outline: 2px solid rgb(var(--a1)); outline-offset: 3px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .section-pad { @apply py-20 sm:py-28; }
+  .gradient-text { @apply bg-clip-text text-transparent; background-image: linear-gradient(100deg, rgb(var(--a1)), rgb(var(--a2))); }
+  .panel { @apply rounded-2xl border border-line/10 bg-panel/70 backdrop-blur-md; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-transform duration-200 active:scale-[0.97]; }
+  .btn-primary { @apply btn text-onaccent; background-image: linear-gradient(100deg, rgb(var(--a1)), rgb(var(--a2))); }
+  .btn-ghost { @apply btn border border-line/20 text-ink hover:border-a1/60 hover:text-a1; }
+  .chip { @apply inline-flex items-center rounded-full border border-line/15 bg-line/5 px-3 py-1 font-mono text-xs text-muted; }
+  .tag-placeholder { @apply rounded-md border border-hot/50 bg-hot/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-hot; }
+}
+
+/* ------------------------------------------------------------------
+   Gradient glow border on hover. GlowCard sets --mx / --my from the pointer.
+------------------------------------------------------------------- */
+.glow-card { position: relative; isolation: isolate; }
+.glow-card::before {
+  content: '';
+  position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--a1)), rgb(var(--a2)) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.25s;
+}
+.glow-card:hover::before, .glow-card:focus-visible::before { opacity: 1; }
+@media (hover: none) { .glow-card::before { opacity: 0.35; } }
+
+/* custom cursor only for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* thin scrollbars inside terminals / modals */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--a1) / 0.4) transparent; }

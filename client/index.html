@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="aervis">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Musab | Full Stack MERN Developer</title>
+    <meta name="description" content="Portfolio of Muhammad Musab, BS Computer Science student and MERN stack developer in Lahore, Pakistan." />
+    <meta name="author" content="Muhammad Musab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--site-url-->
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <!--/site-url-->
+    <meta name="theme-color" content="#040712" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Muhammad Musab | Full Stack MERN Developer" />
+    <meta property="og:description" content="BS Computer Science student and MERN stack developer in Lahore, Pakistan." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme'), a = localStorage.getItem('accent');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+        if (a === 'aervis' || a === 'nebula' || a === 'glacier') document.documentElement.dataset.accent = a;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript. Contact: musabyounas686@gmail.com</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

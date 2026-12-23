@@ -1,0 +1,107 @@
+/** Field + list configuration for every CRUD collection in the admin panel. */
+
+const order = { name: 'order', label: 'Order', type: 'number', half: true, help: 'Lower numbers appear first' };
+
+export const RESOURCES = {
+  projects: {
+    title: 'Projects', singular: 'project', endpoint: '/projects',
+    defaults: { category: 'General', tech: [], images: [], featured: false, isPlaceholder: false, order: 0 },
+    row: (p) => ({ title: p.title, meta: `${p.category} · ${p.views || 0} views`, badges: [p.featured && 'featured', p.isPlaceholder && 'placeholder'] }),
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'category', label: 'Category', type: 'text', half: true, help: 'Used for the filter tabs, e.g. MERN, ERPNext' },
+      order,
+      { name: 'summary', label: 'Short summary', type: 'textarea', rows: 2 },
+      { name: 'description', label: 'Full description', type: 'textarea', rows: 6 },
+      { name: 'tech', label: 'Tech used', type: 'tags' },
+      { name: 'liveUrl', label: 'Live URL', type: 'url', half: true },
+      { name: 'githubUrl', label: 'GitHub URL', type: 'url', half: true },
+      { name: 'images', label: 'Screenshots', type: 'images' },
+      { name: 'featured', label: 'Featured', type: 'checkbox', half: true, hint: 'Highlight this project' },
+      { name: 'isPlaceholder', label: 'Placeholder', type: 'checkbox', half: true, hint: 'Show a "Placeholder" tag until replaced with real work' },
+    ],
+  },
+  skills: {
+    title: 'Skills', singular: 'skill', endpoint: '/skills',
+    defaults: { category: 'Frontend', order: 0 },
+    row: (s) => ({ title: s.name, meta: `${s.category}${s.level != null ? ` · ${s.level}%` : ''}`, badges: [] }),
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true, half: true },
+      { name: 'category', label: 'Category', type: 'text', half: true, help: 'Frontend, Backend, Database, Tools, Soft Skills…' },
+      { name: 'level', label: 'Level (0-100)', type: 'number', min: 0, max: 100, half: true, help: 'Optional. Leave empty to show a plain chip with no progress bar' },
+      order,
+    ],
+  },
+  experience: {
+    title: 'Experience', singular: 'role', endpoint: '/experience',
+    defaults: { bullets: [], tech: [], current: false, order: 0 },
+    row: (e) => ({ title: `${e.role} @ ${e.company}`, meta: `${e.startDate || ''} → ${e.current ? 'present' : e.endDate || ''}`, badges: [e.current && 'current'] }),
+    fields: [
+      { name: 'role', label: 'Role', type: 'text', required: true, half: true },
+      { name: 'company', label: 'Company', type: 'text', required: true, half: true },
+      { name: 'location', label: 'Location', type: 'text', half: true },
+      order,
+      { name: 'startDate', label: 'Start', type: 'text', half: true, placeholder: 'June 2025' },
+      { name: 'endDate', label: 'End', type: 'text', half: true, placeholder: '2026' },
+      { name: 'current', label: 'Current role', type: 'checkbox', hint: 'Shows "present" instead of the end date' },
+      { name: 'bullets', label: 'Responsibilities', type: 'lines', rows: 8, help: 'One bullet per line' },
+      { name: 'tech', label: 'Tech used', type: 'tags' },
+    ],
+  },
+  education: {
+    title: 'Education', singular: 'entry', endpoint: '/education',
+    defaults: { current: false, order: 0 },
+    row: (e) => ({ title: e.degree, meta: `${e.institution || e.field || ''} · ${e.startYear || ''}${e.current ? ' – continued' : e.endYear ? ` – ${e.endYear}` : ''}`, badges: [e.current && 'current'] }),
+    fields: [
+      { name: 'degree', label: 'Degree / level', type: 'text', required: true },
+      { name: 'institution', label: 'Institution', type: 'text', half: true },
+      { name: 'field', label: 'Field', type: 'text', half: true },
+      { name: 'startYear', label: 'Start year', type: 'text', half: true },
+      { name: 'endYear', label: 'End year', type: 'text', half: true },
+      { name: 'current', label: 'Ongoing', type: 'checkbox', half: true, hint: 'Shows "Continued"' },
+      order,
+      { name: 'description', label: 'Notes', type: 'textarea', rows: 3 },
+    ],
+  },
+  certificates: {
+    title: 'Certificates', singular: 'certificate', endpoint: '/certificates',
+    defaults: { order: 0 },
+    row: (c) => ({ title: c.title, meta: `${c.issuer || ''}${c.imageUrl ? ' · image ✓' : ' · no image'}`, badges: [] }),
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'issuer', label: 'Issuer', type: 'text', half: true },
+      { name: 'date', label: 'Date', type: 'text', half: true },
+      { name: 'imageUrl', label: 'Certificate image', type: 'image', help: 'Shown in the "View certificate" window' },
+      { name: 'credentialUrl', label: 'Verification link', type: 'url', half: true },
+      order,
+      { name: 'description', label: 'Notes', type: 'textarea', rows: 2 },
+    ],
+  },
+  testimonials: {
+    title: 'Testimonials', singular: 'testimonial', endpoint: '/testimonials',
+    defaults: { published: true, isPlaceholder: false, order: 0 },
+    row: (t) => ({ title: t.name, meta: (t.quote || '').slice(0, 70), badges: [t.isPlaceholder && 'placeholder', !t.published && 'hidden'] }),
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true, half: true },
+      { name: 'role', label: 'Role', type: 'text', half: true },
+      { name: 'company', label: 'Company', type: 'text', half: true },
+      order,
+      { name: 'quote', label: 'Quote', type: 'textarea', rows: 4 },
+      { name: 'published', label: 'Published', type: 'checkbox', half: true, hint: 'Visible on the site' },
+      { name: 'isPlaceholder', label: 'Placeholder', type: 'checkbox', half: true, hint: 'Untick once this is a real testimonial' },
+    ],
+  },
+  posts: {
+    title: 'Learning Journey', singular: 'post', endpoint: '/posts',
+    defaults: { tags: [], published: false },
+    row: (p) => ({ title: p.title, meta: new Date(p.createdAt).toLocaleDateString('en-GB'), badges: [p.published ? 'published' : 'draft'] }),
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'excerpt', label: 'Excerpt', type: 'textarea', rows: 2 },
+      { name: 'content', label: 'Content', type: 'textarea', rows: 12 },
+      { name: 'tags', label: 'Tags', type: 'tags' },
+      { name: 'coverUrl', label: 'Cover image', type: 'image' },
+      { name: 'published', label: 'Published', type: 'checkbox', hint: 'Drafts are hidden from visitors. The section appears once one post is published' },
+    ],
+  },
+};
