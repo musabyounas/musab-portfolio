@@ -24,11 +24,16 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
+// Live Vercel portfolio ko hamesha allow rakhein
+if (!allowedOrigins.includes('https://musab-portfolio-ten.vercel.app')) {
+  allowedOrigins.push('https://musab-portfolio-ten.vercel.app');
+}
+
 app.use(
   cors({
     origin: (origin, cb) => {
-      // No Origin header = same-origin, curl or server-to-server: allow.
       if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      console.error('CORS blocked origin:', origin, 'Allowed:', allowedOrigins);
       return cb(new Error('Not allowed by CORS'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
@@ -36,6 +41,7 @@ app.use(
     maxAge: 600,
   })
 );
+
 
 app.use(express.json({ limit: '100kb' }));
 app.use(mongoSanitize);
