@@ -5,7 +5,7 @@ const AppError = require('../utils/AppError');
 
 const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
 
-const IMAGE_TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
+const UPLOAD_TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf' };
 const RESUME_TYPES = { 'application/pdf': '.pdf' };
 
 /** Build a multer instance. File names are random and the extension comes from the MIME type, never from the client. */
@@ -26,6 +26,6 @@ function makeUpload(allowed, maxMB) {
 
 module.exports = {
   UPLOAD_DIR,
-  uploadImage: makeUpload(IMAGE_TYPES, 5).single('file'),
+  uploadImage: makeUpload(UPLOAD_TYPES, 5).single('file'),
   uploadResume: makeUpload(RESUME_TYPES, 5).single('file'),
 };

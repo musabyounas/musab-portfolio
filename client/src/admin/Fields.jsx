@@ -23,11 +23,12 @@ function ListText({ id, value, onChange, separator, rows, placeholder }) {
   );
 }
 
-/** Image URL field with an upload button and preview. */
-function ImageInput({ id, value, onChange }) {
+/** Image or PDF URL field with an upload button and preview. */
+function ImageInput({ id, value, onChange, allowPdf = false }) {
   const { upload } = useAuth();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const isPdf = typeof value === 'string' && /\.pdf(?:$|[?#])/i.test(value);
   const pick = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -43,10 +44,12 @@ function ImageInput({ id, value, onChange }) {
         <input id={id} className={inputCls} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder="https://… or upload" />
         <label className={`btn-ghost shrink-0 cursor-pointer ${busy ? 'opacity-60' : ''}`}>
           {busy ? 'Uploading…' : 'Upload'}
-          <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pick} disabled={busy} />
+          <input type="file" accept={allowPdf ? 'image/jpeg,image/png,image/webp,application/pdf' : 'image/jpeg,image/png,image/webp'} className="sr-only" onChange={pick} disabled={busy} />
         </label>
       </div>
-      {value && <img src={value} alt="Preview" className="h-24 rounded-lg border border-line/15 object-cover" />}
+      {value && (allowPdf && isPdf
+        ? <iframe src={value} title="Certificate PDF preview" className="h-64 w-full rounded-lg border border-line/15" />
+        : <img src={value} alt="Preview" className="h-24 rounded-lg border border-line/15 object-cover" />)}
     </div>
   );
 }
@@ -131,7 +134,7 @@ function Field({ field, value, onChange, idPrefix }) {
       );
     case 'tags': return <ListText id={id} value={value} onChange={onChange} separator="," placeholder={field.placeholder || 'comma, separated'} />;
     case 'lines': return <ListText id={id} value={value} onChange={onChange} separator={'\n'} rows={field.rows || 5} placeholder={field.placeholder || 'One item per line'} />;
-    case 'image': return <ImageInput id={id} value={value} onChange={onChange} />;
+    case 'image': return <ImageInput id={id} value={value} onChange={onChange} allowPdf={field.allowPdf} />;
     case 'images': return <ImagesInput value={value} onChange={onChange} />;
     case 'repeater': return <Repeater field={field} value={value} onChange={onChange} />;
     default:

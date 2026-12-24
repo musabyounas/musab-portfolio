@@ -7,6 +7,7 @@ import { CertIcon, ExternalIcon } from '../components/icons';
 
 export default function Certificates({ data }) {
   const [open, setOpen] = useState(null);
+  const isPdf = (url) => typeof url === 'string' && /\.pdf(?:$|[?#])/i.test(url);
   return (
     <Section id="certificates" index={6} kicker="honours & awards" title="Certifications">
       <div className="grid gap-4 md:grid-cols-2">
@@ -26,7 +27,9 @@ export default function Certificates({ data }) {
 
       <Modal open={!!open} onClose={() => setOpen(null)} title={open?.title || ''} wide>
         {open && (open.imageUrl ? (
-          <img src={open.imageUrl} alt={`${open.title}, issued by ${open.issuer}`} className="w-full rounded-xl border border-line/15" />
+          isPdf(open.imageUrl)
+            ? <iframe src={open.imageUrl} title={`${open.title} certificate PDF`} className="h-[70vh] w-full rounded-xl border border-line/15" />
+            : <img src={open.imageUrl} alt={`${open.title}, issued by ${open.issuer}`} className="w-full rounded-xl border border-line/15" />
         ) : (
           <div className="rounded-xl border border-dashed border-line/25 p-8 text-center">
             <p className="font-display text-lg">{open.title}</p>

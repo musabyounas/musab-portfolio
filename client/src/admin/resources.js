@@ -66,12 +66,12 @@ export const RESOURCES = {
   certificates: {
     title: 'Certificates', singular: 'certificate', endpoint: '/certificates',
     defaults: { order: 0 },
-    row: (c) => ({ title: c.title, meta: `${c.issuer || ''}${c.imageUrl ? ' · image ✓' : ' · no image'}`, badges: [] }),
+    row: (c) => ({ title: c.title, meta: `${c.issuer || ''}${c.imageUrl ? ' · file ✓' : ' · no file'}`, badges: [] }),
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
       { name: 'issuer', label: 'Issuer', type: 'text', half: true },
       { name: 'date', label: 'Date', type: 'text', half: true },
-      { name: 'imageUrl', label: 'Certificate image', type: 'image', help: 'Shown in the "View certificate" window' },
+      { name: 'imageUrl', label: 'Certificate file', type: 'image', allowPdf: true, help: 'Image or PDF shown in the "View certificate" window' },
       { name: 'credentialUrl', label: 'Verification link', type: 'url', half: true },
       order,
       { name: 'description', label: 'Notes', type: 'textarea', rows: 2 },
